@@ -94,3 +94,11 @@ Voir si il y’a bien une distribution *dependante des modalites*
 
 ~# print ( chiSquaredStatistic)~
 
+* Matrice d’écart à l’indépendance
+Cette matrice (standardizedResiduals) permet de constater l’écart à une situation 
+d’uniformité ou d’indépendance. Nous allons la pondérer en divisant
+par la racine de la matrice d’indépendance
+
+~# Residuals by subtracting the expected proportions from the observed proportions~
+
+~sta ndardi zedRes idual s = np . divide (( correspondenceMatrix -independenceModel ) , np . sqrt ( independenceModel ) )~
