@@ -1,4 +1,4 @@
-Welcome to the **AFC ou Correspendence-Analysis python** wiki!
+Welcome to the **AFC or Correspendence-Analysis python** wiki!
 
 L’**analyse factorielle des corréspondences** est une méthode qui permet de ré-
 duire un tableau de deux vairables qualitatives qui possède chacune plusieurs
