@@ -85,7 +85,7 @@ Analyser les relation les relations entre variables et modalités revient à con
 
 ~independenceModel = np . outer ( rowTotals , columnTotals )~
 
-* Calculer le Ch-2 statistique
+* Calculer le Chi-2 statistique
 Voir si il y’a bien une distribution *dependante des modalites*
 
 ~chiSquaredStatistic = grandTotal * np . sum ( np . square (correspondenceMatrix - independenceModel ) / independenceModel )~
@@ -156,3 +156,39 @@ les valeurs propres s
 
 ~rowCoordinates = np . dot ( stdRows , np . diag ( s ) )~
 ~colCoordinates = np . dot ( stdCols , np . diag ( s ) )~
+
+* Préparation du graphique
+A présent nous allons tout mettre dans des dataframe Pandas puis nous
+allons déssiner les points dans le graphes ainsi que leurs labels grace à pyplot
+scatter
+
+~# turn to dataframe , that woult be easy to plot the result~
+
+~dfF irstTw oCompo nents R = pd . DataFrame ( data =[ l [0:2] for l inrowCoordinates ] , columns =[ ’ Factorial_axis_1 ’ , ’Factorial_axis_2 ’] , index = subContinents )~
+
+~dfF irstTw oCompo nents C = pd . DataFrame ( data =[ l [0:2] for l in colCoordinates ] , columns =[ ’ Factorial_axis_1 ’ , ’Factorial_axis_2 ’] , index = disciplines )~
+
+~dfFirstTwoComponents = dfFir stTwo Compon entsR . append (dfF irstTw oComp onents C )~
+
+~# One list with all labels~
+
+~points = subContinents + disciplines~
+
+~# plot the points~
+~fig , ax_kwargs = plt.subplots ()~
+
+~plt.scatter ( dfFi rstTw oC ompo nents R [ ’ Factorial_axis_1 ’] ,dfF irstTw oComp onents R [ ’ Factorial_axis_2 ’] , s = 40 , c = ’ red’)~
+
+~plt.scatter ( dfFi rstTw oC ompo nents C [ ’ Factorial_axis_1 ’] ,dfF irstTw oComp onents C [ ’ Factorial_axis_2 ’] , s = 40 , c = ’blue ’)~
+
+~plt.title ( ’ scatter plot ’)~
+
+~ax_kwargs.axvline ( c = ’ grey ’ , lw =1)~
+
+~ax_kwargs.axhline ( c = ’ grey ’ , lw =1)~
+
+~for i , txt in enumerate ( points ) :~
+
+~ax_kwargs.annotate ( txt , ( dfFirstTwoComponents [ ’Factorial_axis_1 ’ ][ i ] , dfFirstTwoComponents [ ’Factorial_axis_2 ’ ][ i ]) , horizontalalignment = ’ center ’ ,verticalalignment = ’ center ’ , size =7)~
+
+~plt.show ()~
