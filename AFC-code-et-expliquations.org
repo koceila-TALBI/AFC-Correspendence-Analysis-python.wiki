@@ -84,3 +84,13 @@ Analyser les relation les relations entre variables et modalités revient à con
 ~#Independence matrix~
 
 ~independenceModel = np . outer ( rowTotals , columnTotals )~
+
+* Calculer le Ch-2 statistique
+Voir si il y’a bien une distribution *dependante des modalites*
+
+~chiSquaredStatistic = grandTotal * np . sum ( np . square (correspondenceMatrix - independenceModel ) / independenceModel )~
+
+~# print (" Chi -2 statistique calcul manuel ")~
+
+~# print ( chiSquaredStatistic)~
+
