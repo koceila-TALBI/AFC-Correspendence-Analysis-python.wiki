@@ -1,0 +1,86 @@
+Welcome to the *AFC or Correspendence-Analysis python* wiki!
+
+* Introduction 
+
+L’ *analyse factorielle des corréspondences* est une méthode qui permet de ré-
+duire un tableau de deux vairables qualitatives qui possède chacune plusieurs
+modalités en un tableaux plus simple, si simple qu’ils peuvent être traduits
+en graphiques.
+Les étapes que nous allons suivre :
+1. Diviser toutes les cellules du tableau par l'éffectif total afin de travailler sur de proportions (matrice des proportion observée)
+2. Calculer les *sommes marginales*, le résultat doit être un vecteur colonne et un vecteur ligne
+2. Faire un produit du vecteur colonnes par le vecteur lignes pour obtenir la *matrice d’indépendance*
+3. *Matrice d’écart à l’indépendance*
+4. Décomposition en valeurs singulères (*SVD*)
+5. Coordonnées des modalités dans les plans factoriels
+
+
+* Matrice des proportions observées
+
+Comme dans chaque étude exploratoire des données il y’a des librairies à
+inclure et un Dataset à lire.
+
+*Remarque :* Seule la librairie Numpy sera utilisée pour les calculs
+nécessaire à l’AFC
+
+
+~import pandas as pd~
+
+~import numpy as np~
+
+~import itertools~
+
+~from scipy.stats import chi2_contingency~
+
+~import seaborn as sns ;~
+
+~sns . set ()~
+
+~import matplotlib . pyplot as plt~
+
+~disciplines = [ " Medicine " ," Literature " ," Peace " ,~
+~" Physics " ," Chemistry " ," Economy " ]~
+
+subContinents = [ " South America " ," Western Africa " ," Central America " ," Eastern Africa " ,"Northern Africa " ," Southern Africa " ," Northern America " ," Caribbean " ," Eastern Asia " ," Southern Asia " ," South - Eastern Asia " ," Southern Europe " ," Australia and NewZealand " ,"Western Asia " ," Eastern Europe " ," Northern Europe " ," Western Europe " ]
+
+~# read data from csv~
+
+~nobelDataDf = pd . read_csv ( " Nobel_N2 " )~
+
+
+~# turn to numpy array~
+
+~nobelData = nobelDataDf . to_numpy ()~
+
+
+AFC permet d’étuder un lien entre différentes modalités de chaque variable. Pour cela il vaut mieux travailler en terme de proportion.
+
+La premère étape consiste à calculer la somme des effectifs du tableau de données
+puis diviser la matrice des effectifs par ce grand total.
+
+~# total of all nobel prizes~
+
+~grandTotal = np . sum ( nobelData )~
+
+Puis diviser la matrice des valeurs constatées par ce grand total
+
+~# we will work with proportions~
+
+~correspondenceMatrix = np . divide ( nobelData , grandTotal )~
+
+
+* Matrice d'indépendance
+
+Analyser les relation les relations entre variables et modalités revient à constater un écart a une situation d’uniformité. Cette situation d’unifromité (casd’indépendance des variables) est exprimée par la matrice d’indépendance qui se calcul simplement avec le produit de la somme marginale des lignes (vecteur colonne) par la somme marginale de colonnes (vecteur ligne).
+
+~# row and column marginal totals~
+
+~# axis =0 veut dire somme en iterant sur l ’ axe 0~
+
+~rowTotals = np . sum ( correspondenceMatrix , axis =1)~
+
+~columnTotals = np . sum ( correspondenceMatrix , axis =0)~
+
+~#Independence matrix~
+
+~independenceModel = np . outer ( rowTotals , columnTotals )~
