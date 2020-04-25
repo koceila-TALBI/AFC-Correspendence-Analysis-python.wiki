@@ -102,3 +102,22 @@ par la racine de la matrice d’indépendance
 ~# Residuals by subtracting the expected proportions from the observed proportions~
 
 ~sta ndardi zedRes idual s = np . divide (( correspondenceMatrix -independenceModel ) , np . sqrt ( independenceModel ) )~
+
+
+* Décomposition en valeurs singulères (SVD)
+La décomposition en valeurs singulères fait la même chose que la diagonalisation 
+mais elle s’applique aux matrices non carées. l’application de SVD à notre matrice d’écart à 
+l’indépendance (standardizedResiduals)retourne les éléments suivants :
+ - u : matrice des vecteurs propres pour les lignes (rows)
+ - vh : matrice des vecteurs propres pour les colonnes (columns)
+ - s : matrice des valeurs propres correspondants
+
+~# singular value decomposition ( SVD )~
+~u ,s , vh = np . linalg . svd ( standardizedResiduals , full_matrices =False )~
+
+~# u contains the left singular vectors .~
+
+~# vh contains the right singular vectors .~
+
+~# s contains the singular values .~
+
