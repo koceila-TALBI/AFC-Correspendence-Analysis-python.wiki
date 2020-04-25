@@ -1,6 +1,6 @@
-Welcome to the ## AFC-Correspendence-Analysis-python wiki!
+Welcome to the **AFC ou Correspendence-Analysis python** wiki!
 
-L’**analyse factoielle des corréspondences** est une méthode qui permet de ré-
+L’**analyse factorielle des corréspondences** est une méthode qui permet de ré-
 duire un tableau de deux vairables qualitatives qui possède chacune plusieurs
 modalités en un tableaux plus simple, si simple qu’ils peuvent être traduits
 en graphiques.
