@@ -121,3 +121,38 @@ l’indépendance (standardizedResiduals)retourne les éléments suivants :
 
 ~# s contains the singular values .~
 
+* Coordonnées des modalités dans les plans factoriels
+
+Vous vous souvenez, tout à l’heure nous avions pondéré la matrice indépendance. 
+Maintenant nous devons dé-pendérer (unweight) nos matrice de
+vecteurs propres lignes et colonnes (u et vh) en les multipliant par la racine
+des sommes marginales. Unefois les vecteurs propres délestés de leurs pondération
+ nous pouvons récupérer les coordonnées. On obtient ainsi des valeurs
+propres ”standardisés”.
+
+Les coordonnées des modalités dans les plans factoriels se calculent en multipliant 
+les vecteurs propres “standardisés” lignes et colonnes, resp stdRows, stdCols par 
+les valeurs propres s
+
+# unweight the SVD ’s outputs
+
+# unweight for rows
+
+~stdRows = np . zeros (( u . shape [0] , u . shape [1]) )~
+
+~for i in range ( u . shape [0]) :~
+
+~stdRows [ i ] = np . divide ( u [ i ] , np . sqrt ( rowTotals [ i ]) )~
+
+~# unweight for colomns~
+
+~stdCols = np . zeros (( vh . shape [0] , vh . shape [1]) )~
+
+~for i in range ( vh . shape [0]) :~
+
+~stdCols [ i ] = np . divide ( vh [ i ] , np . sqrt ( columnTotals [ i ]) )~
+
+~# compute rows and colomns coordinates~
+
+~rowCoordinates = np . dot ( stdRows , np . diag ( s ) )~
+~colCoordinates = np . dot ( stdCols , np . diag ( s ) )~
